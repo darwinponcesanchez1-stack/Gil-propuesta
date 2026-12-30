@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Propuesta de diseño para Transportes Gil</title>
+<style>
+:root{--azul:#0b2745;--naranja:#f07c14;--fondo:#f3f6f9;--texto:#17222e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6}
+.aviso{background:#fff3cd;color:#5c4400;text-align:center;padding:8px 16px;font-size:14px}
+header{background:var(--azul);color:#fff;padding:32px 20px 48px}
+.caja{max-width:720px;margin:auto}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.1;margin:24px 0 12px}
+section{padding:32px 20px}
+form{display:grid;gap:12px;background:#fff;padding:20px;border-radius:12px;border-top:6px solid var(--naranja)}
+label{display:grid;gap:4px;font-size:14px}
+input,select{font:inherit;padding:10px;border:1px solid #b8c2cc;border-radius:6px;width:100%}
+button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:6px;background:var(--naranja);color:#1d0f00;cursor:pointer}
+.ruta{list-style:none;padding:0;margin-left:8px;border-left:4px solid var(--naranja)}
+.ruta li{position:relative;padding:8px 0 8px 22px;font-weight:600}
+.ruta li::before{content:"";position:absolute;left:-10px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--azul)}
+footer{background:var(--azul);color:#fff;padding:24px 20px}
+</style>
+</head>
+<body>
+<div class="aviso">Propuesta de diseño, no es el sitio oficial de Transportes Gil.</div>
+<header><div class="caja">
+<strong>Transportes Gil</strong>
+<h1>Tu carga de Lima al sur del Perú</h1>
+<p>Carga liviana y pesada en Lima y Callao, y rutas hasta Arequipa.</p>
+</div></header>
+<main class="caja">
+<section>
+<h2>Pide tu cotización</h2>
+<form id="f">
+<label>Nombre<input name="nombre" required></label>
+<label>Origen<select name="origen"><option>Lima</option><option>Callao</option></select></label>
+<label>Destino<select name="destino"><option>Cañete</option><option>Chincha</option><option>Pisco</option><option>Ica</option><option>Arequipa</option></select></label>
+<label>Tipo de carga<select name="tipo"><option>Consolidada</option><option>Completa</option></select></label>
+<label>Peso aproximado (kg)<input name="peso" type="number" min="1" required></label>
+<button>Enviar por WhatsApp</button>
+</form>
+</section>
+<section>
+<h2>Rutas al sur</h2>
+<ul class="ruta"><li>Lima y Callao</li><li>Cañete</li><li>Chincha</li><li>Pisco</li><li>Ica</li><li>Arequipa</li></ul>
+</section>
+</main>
+<footer><div class="caja">Jr. Miguel Baquero 182, Lima<br>WhatsApp: 931 598 142</div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var d=new FormData(e.target);
+var m='Hola, soy '+d.get('nombre')+'. Quiero cotizar un envío de '+d.get('origen')+' a '+d.get('destino')+'. Carga '+d.get('tipo').toLowerCase()+', '+d.get('peso')+' kg.';
+location.href='https://wa.me/51931598142?text='+encodeURIComponent(m);
+});
+</script>
+</body>
+</html>
